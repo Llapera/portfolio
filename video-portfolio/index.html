@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lester Lapera Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a creative's showreel, confident and warm
+   IDEA   a film contact sheet laid over a forest-and-stage palette pulled from the videos themselves
+   PICTURE three phones fanned in the hero, each playing a real reel on loop, ringed by leaves, sprockets and sparks
+   COLOUR forest #0d2a1e ground, cream #f3ecda, lime #d6f26b accent, coral #ff7a59 for the play mark; night-black #101411 for the youth reels
+   TYPE   Anton display + Inter text
+   LAYOUT laptop: name and intro left, phone fan right; work as 9:16 card grids per client; phone: name, phones, cards in two columns */
+:root{color-scheme:dark;--forest:#0d2a1e;--forest2:#143b2b;--cream:#f3ecda;--ink:#13201a;--lime:#d6f26b;--coral:#ff7a59;--night:#101411;--muted:#a9bdb1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--forest);color:var(--cream);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--forest) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+.logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.01em;text-decoration:none}
+.logo b{color:var(--lime);font-weight:400}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;color:var(--lime)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#1d5a3f 0%,var(--forest) 55%,#08190f 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hello{font-size:17px;color:var(--lime);font-weight:600;margin:0 0 14px}
+.hero h1{font-size:clamp(56px,9vw,118px);line-height:.95}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--cream)}
+.role{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:22px 0 26px;color:#dfe8e1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.chips li{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:14px;background:#ffffff0a}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--lime);transition:transform .2s}
+.btn.solid{background:var(--lime);color:var(--ink)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.stage{position:relative;height:clamp(420px,48vw,600px)}
+.phone{position:absolute;top:50%;left:50%;width:clamp(150px,17vw,220px);aspect-ratio:9/19;border-radius:30px;background:#050807;padding:9px;box-shadow:0 30px 60px #0008,inset 0 0 0 2px #2b3a32;cursor:pointer;transition:transform .35s}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#000}
+.phone::before{content:"";position:absolute;top:16px;left:50%;width:56px;height:16px;margin-left:-28px;border-radius:10px;background:#050807;z-index:2}
+.p1{transform:translate(-125%,-46%) rotate(-9deg)}
+.p2{transform:translate(-50%,-54%);z-index:3}
+.p3{transform:translate(25%,-46%) rotate(9deg)}
+.phone:hover,.phone:focus-visible{outline:none;z-index:4}
+.p1:hover,.p1:focus-visible{transform:translate(-125%,-50%) rotate(-6deg) scale(1.04)}
+.p2:hover,.p2:focus-visible{transform:translate(-50%,-58%) scale(1.04)}
+.p3:hover,.p3:focus-visible{transform:translate(25%,-50%) rotate(6deg) scale(1.04)}
+.deco{position:absolute;pointer-events:none}
+.leafL{left:-30px;bottom:-20px;width:260px;opacity:.9}
+.leafR{right:-40px;top:-30px;width:300px;opacity:.55;transform:scaleX(-1) rotate(160deg)}
+.spark{fill:var(--lime)}
+.ring{position:absolute;inset:6% 8%;border-radius:50%;border:1px dashed #d6f26b55;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sprocket{height:34px;background:#050807;position:relative}
+.sprocket svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:16px;margin-top:clamp(36px,5vw,60px)}
+.stat{border-top:1px solid #ffffff33;padding-top:12px}
+.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(32px,4vw,44px);color:var(--lime);line-height:1.1}
+.stat span{font-size:15px;color:#cfdcd3}
+.client{background:var(--cream);color:var(--ink)}
+.youth{background:var(--night);color:var(--cream)}
+.edit{background:linear-gradient(180deg,#0d2a1e,#0a2117);color:var(--cream)}
+.edit .tag{background:var(--coral);color:#fff}
+.edit .head p{color:#c9d8ce}
+.edit .frame{box-shadow:0 0 0 1px #ffffff1c,0 14px 30px #0006}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.client .tag{background:var(--forest);color:var(--lime)}
+.youth .tag{background:var(--lime);color:var(--ink)}
+.head h2{font-size:clamp(40px,5.5vw,64px)}
+.head p{margin:0;font-size:17px;max-width:36em}
+.client .head p{color:#34483d}
+.youth .head p{color:#c9d3cc}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.card{position:relative;border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 14px 30px #0003;transition:transform .3s,box-shadow .3s}
+.youth .frame{box-shadow:0 0 0 1px #ffffff1c,0 14px 30px #0006}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{opacity:0;transition:opacity .25s}
+.card.live .frame video{opacity:1}
+.card:hover .frame,.card:focus-visible .frame{transform:translateY(-4px);box-shadow:0 22px 40px #0005}
+.card:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:20px}
+.play{position:absolute;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 6px 16px #0006;transition:transform .25s}
+.play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
+.card:hover .play{transform:scale(1.12)}
+.dur{position:absolute;right:10px;top:10px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:#000a;color:#fff;font-variant-numeric:tabular-nums}
+.card h3{font-family:Inter,sans-serif;font-weight:700;font-size:16px;line-height:1.3;margin:14px 0 4px;letter-spacing:0}
+.card p{margin:0;font-size:14px;line-height:1.45;opacity:.8}
+.about{background:var(--forest2)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about h2{font-size:clamp(40px,5vw,60px)}
+.about h2 em{font-style:normal;color:var(--lime)}
+.about p{font-size:17px;color:#dbe6de;margin:0 0 16px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.skills li{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:14px 16px}
+.skills b{display:block;color:var(--lime);font-size:15px}
+.skills span{font-size:14px;color:#cfdcd3}
+footer{background:#08190f}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+footer h2{font-size:clamp(40px,6vw,76px)}
+footer h2 b{color:var(--lime);font-weight:400}
+footer p{margin:6px 0 0;color:#cfdcd3}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:32px}
+.ci{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:16px 18px}
+.ci span{flex-basis:100%;font-size:14px;color:#a9bdb1}
+.ci a{font-size:clamp(17px,2vw,20px);font-weight:600;text-decoration:none;overflow-wrap:anywhere;flex:1}
+.ci a:hover{color:var(--lime)}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff44;background:none;color:var(--cream);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.small{font-size:13px;color:#8fa699;margin-top:28px}
+.modal{position:fixed;inset:0;z-index:50;background:#030806ee;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.box{display:grid;grid-template-columns:auto minmax(0,320px);gap:24px;align-items:center;max-width:1100px;width:100%;max-height:100%}
+.box video{max-height:86vh;max-width:100%;border-radius:16px;background:#000;margin:0 auto}
+.info h3{font-size:clamp(28px,3vw,40px);color:var(--cream)}
+.info .tag{background:var(--lime);color:var(--ink)}
+.info p{color:#d4ded7;font-size:16px}
+.ctrl{display:flex;gap:10px;margin-top:18px}
+.ctrl button,.x{min-width:48px;min-height:48px;border-radius:999px;border:2px solid #ffffff55;background:none;color:var(--cream);font:600 15px Inter,sans-serif;padding:0 18px;cursor:pointer}
+.ctrl button:hover,.x:hover,.ctrl button:focus-visible,.x:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.x{position:absolute;top:16px;right:16px;font-size:22px;padding:0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.box{grid-template-columns:minmax(0,1fr)}.box video{max-height:64vh}.info{text-align:center}.ctrl{justify-content:center}}
+@media(max-width:760px){.hero .wrap,.head,.about .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:400px}.phone{width:150px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:minmax(0,1fr)}.stage{height:340px}.phone{width:124px;border-radius:24px;padding:7px}.phone video{border-radius:18px}nav ul{font-size:14px;gap:4px 14px}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.phone,.frame,.btn,.play{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">LESTER<b>.</b></a>
+<ul><li><a href="#randall">Meta Ads</a></li><li><a href="#edit">Editing</a></li><li><a href="#yrd">Reels</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero band" id="top">
+<svg class="deco leafR" viewBox="0 0 200 200" aria-hidden="true"><use href="#sprig"/></svg>
+<svg class="deco leafL" viewBox="0 0 200 200" aria-hidden="true"><use href="#sprig"/></svg>
+<div class="wrap">
+<div>
+<p class="hello">Video portfolio</p>
+<h1>Lester R.<span>Lapera</span></h1>
+<p class="role">Freelance virtual assistant for lead generation, Meta Ads and social media. Below are the ad creatives I ran for a US tree-service client, my short-form editing samples, and the reels I make for a church youth ministry.</p>
+<ul class="chips"><li>Meta Ads</li><li>Short-form reels</li><li>Social media</li><li>Lead generation</li><li>GoHighLevel · HubSpot · Zoho</li></ul>
+<div class="cta"><a class="btn solid" href="#randall">Watch the work</a><a class="btn" href="https://wa.me/639755463867?text=Hi%20Lester%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">Message me on WhatsApp</a></div>
+</div>
+<div class="stage" aria-label="Featured videos">
+<div class="ring" aria-hidden="true"></div>
+<svg class="deco" style="left:4%;top:8%;width:34px" viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg>
+<svg class="deco" style="right:6%;bottom:12%;width:24px" viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg>
+<svg class="deco" style="right:14%;top:4%;width:16px" viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg>
+<div class="phone p1" tabindex="0" role="button" data-id="White_Green_M" aria-label="Play: Dead branch story ad"><video src="v/White_Green_M.mp4" poster="t/White_Green_M.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+<div class="phone p2" tabindex="0" role="button" data-id="36207449" aria-label="Play: What's missing? YO_TH"><video src="v/36207449.mp4" poster="t/36207449.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+<div class="phone p3" tabindex="0" role="button" data-id="2FBDD4DE" aria-label="Play: Big tree? No problem"><video src="v/2FBDD4DE.mp4" poster="t/2FBDD4DE.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+</div>
+</div>
+<div class="wrap stats">
+<div class="stat"><b>21</b><span>videos, tap any to play</span></div>
+<div class="stat"><b>3</b><span>kinds of work: ad creative, editing, ministry reels</span></div>
+<div class="stat"><b>$20/day</b><span>total Meta budget on the tree-service account</span></div>
+<div class="stat"><b>3</b><span>languages: English, Filipino, Bisaya</span></div>
+</div>
+</header>
+
+<div class="sprocket" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="holes" width="28" height="34" patternUnits="userSpaceOnUse"><rect x="8" y="9" width="12" height="16" rx="3" fill="#f3ecda" opacity=".85"/></pattern></defs><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
+
+<section class="client band" id="randall">
+<div class="wrap">
+<div class="head">
+<div><span class="tag">Client work · Meta Ads</span><h2>Randall Tree Services</h2></div>
+<div><p>Tree removal, trimming and stump grinding in Rochester, New York. I ran their Meta Ads as media buyer from July to November 2026, using these short vertical creatives to bring in Messenger leads and free-estimate calls.</p>
+<ul class="facts"><li>Media buyer</li><li>Jul to Nov 2026</li><li>Rochester, NY</li></ul></div>
+</div>
+<div class="grid" id="g-randall"></div>
+</div>
+</section>
+
+<div class="sprocket" aria-hidden="true"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
+
+<section class="edit band" id="edit">
+<div class="wrap">
+<div class="head">
+<div><span class="tag">Video editing</span><h2>UGC ads &amp; talking-head reels</h2></div>
+<div><p>UGC-style ads for insurance and Medicare, plus short-form edits cut from podcasts and to-camera footage: word-by-word captions, B-roll cutaways, background swaps and motion-graphic overlays, built to hold attention in the first seconds.</p>
+<ul class="facts"><li>UGC ads</li><li>Captions &amp; B-roll</li><li>Motion graphics</li></ul></div>
+</div>
+<div class="grid" id="g-edit"></div>
+</div>
+</section>
+
+<div class="sprocket" aria-hidden="true"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#holes)"/></svg></div>
+
+<section class="youth band" id="yrd">
+<div class="wrap">
+<div class="head">
+<div><span class="tag">Volunteer · Reels &amp; posters</span><h2>Youth Rock Delight</h2></div>
+<div><p>As volunteer graphic designer for a church youth ministry in Consolacion, Cebu, I make the event posters and short-form reels: trend-style invites before each event and recap edits after.</p>
+<ul class="facts"><li>Invites</li><li>Event recaps</li><li>Worship highlights</li></ul></div>
+</div>
+<div class="grid" id="g-yrd"></div>
+</div>
+</section>
+
+<section class="about band" id="about">
+<div class="wrap">
+<div><h2>Ads, reels and the <em>admin behind them</em></h2></div>
+<div>
+<p>I'm a civil engineering graduate from the University of Cebu. I finished the degree while working remotely full-time, and I support businesses with the work that turns attention into appointments.</p>
+<ul class="skills">
+<li><b>Meta Ads</b><span>Campaign setup, budget allocation, weekly performance reports</span></li>
+<li><b>Short-form video</b><span>Reels, story ads, event recaps, trend-style invites</span></li>
+<li><b>Lead generation</b><span>Appointment setting and follow-up</span></li>
+<li><b>CRM management</b><span>GoHighLevel, HubSpot, Zoho</span></li>
+<li><b>Social media</b><span>Posting, posters and graphic design</span></li>
+<li><b>Data entry</b><span>Clean, accurate records</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band" id="contact">
+<div class="wrap">
+<div><h2>Let's work<b>.</b></h2><p>Consolacion, Cebu, Philippines</p><p>Full-time or part-time · US, Australian, UK and European hours</p></div>
+<div class="cta"><a class="btn solid" href="https://wa.me/639755463867?text=Hi%20Lester%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Chat on WhatsApp</a></div>
+</div>
+<div class="wrap contact">
+<div class="ci"><span>WhatsApp &amp; phone</span><a href="https://wa.me/639755463867" target="_blank" rel="noopener">+63 975 546 3867</a><button class="copy" data-c="+639755463867">Copy</button></div>
+<div class="ci"><span>Email</span><a href="mailto:laperalester777@gmail.com">laperalester777@gmail.com</a><button class="copy" data-c="laperalester777@gmail.com">Copy</button></div>
+</div>
+<div class="wrap small">© 2026 Lester R. Lapera</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+<button class="x" id="m-x" aria-label="Close">✕</button>
+<div class="box">
+<video id="m-video" controls playsinline></video>
+<div class="info"><span class="tag" id="m-tag"></span><h3 id="m-title"></h3><p id="m-desc"></p><p id="m-dur" style="font-size:14px;opacity:.7"></p>
+<div class="ctrl"><button id="m-prev" aria-label="Previous video">← Prev</button><button id="m-next" aria-label="Next video">Next →</button></div></div>
+</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="sprig" viewBox="0 0 200 200"><path d="M20 190 C70 140 110 100 180 20" stroke="#2f6b49" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="#3f8a5d"><path d="M60 150c-30-4-44-24-46-40 22 0 40 14 46 40z"/><path d="M60 150c4-30 26-44 42-44 0 22-16 40-42 44z" fill="#57a874"/><path d="M100 104c-28-6-40-26-40-42 22 2 38 18 40 42z"/><path d="M100 104c6-28 28-40 44-38-2 22-18 36-44 38z" fill="#57a874"/><path d="M140 60c-24-8-32-28-30-42 20 4 32 20 30 42z"/><path d="M140 60c10-24 30-32 44-28-4 20-20 30-44 28z" fill="#57a874"/></g></symbol>
+<symbol id="star" viewBox="0 0 20 20"><path class="spark" d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></symbol>
+</svg>
+
+<script>
+{
+const V=[
+{id:"White_Green_M",g:"randall",t:"Dead branch over the roof",d:"Animated Instagram Story ad. Opens on a homeowner's worry, lists the services, ends on \"Message us now\".",l:"0:10"},
+{id:"2FBDD4DE",g:"randall",t:"Big tree? No problem",d:"Job-site edit with captions: equipment, safe removal, clean-up, then a free-estimate call to action.",l:"0:21"},
+{id:"4B2FC23C",g:"randall",t:"Cutting down big trees",d:"Felling and machinery footage that ends on the branded Randall service card.",l:"0:22"},
+{id:"C2039894",g:"randall",t:"Looking for the best tree service?",d:"Opens on a search-style hook, then a climber in the canopy, rigging and clean-up.",l:"0:20"},
+{id:"UGC",g:"edit",t:"Final expense insurance ad",d:"Emotional UGC-style ad: stock B-roll of loss and family, bold word-by-word captions, closing on securing a policy.",l:"0:42"},
+{id:"UGC_2",g:"edit",t:"Medicare benefits ad",d:"Fast UGC-style ad for seniors on dental, hearing and monthly benefits, with punchy captions over lifestyle B-roll.",l:"0:18"},
+{id:"UGCS",g:"edit",t:"Motivational story edit",d:"Voiceover story cut to cinematic stock footage with comic-style captions and speed-ramped transitions.",l:"0:56"},
+{id:"Long_Form_Video",g:"edit",t:"Small steps to big goals",d:"Longer motivational edit: step-by-step structure, kinetic captions and matched stock B-roll.",l:"1:58"},
+{id:"0904_1_",g:"edit",t:"Podcast clip: lessons from parents",d:"Podcast clip with word-by-word captions, cutaway B-roll and film-texture transitions.",l:"0:37"},
+{id:"reels__1_",g:"edit",t:"Podcast clip: finding structure",d:"Podcast clip with captions and planning-themed B-roll cutaways.",l:"0:31"},
+{id:"reels",g:"edit",t:"Three real estate projects",d:"Talking-head real estate reel with background swaps to city and beachfront scenes and full captions.",l:"0:35"},
+{id:"Task_1__day_4_",g:"edit",t:"Restaurant creator reel",d:"To-camera reel with motion-graphic overlays, UI frames, icons and food B-roll that pops in on cue.",l:"1:08"},
+{id:"Task_2___Day_4_",g:"edit",t:"In-car talking head",d:"Car selfie footage cut with construction B-roll, a cut-out sticker effect and yellow kinetic captions.",l:"0:55"},
+{id:"36207449",g:"yrd",t:"What's missing? YO_TH",d:"Trend-style invite: each member points to camera, \"We're missing U!\", then the Increasing poster.",l:"0:20"},
+{id:"F92D0959",g:"yrd",t:"It only takes one",d:"Hand-in-hand dance trend inviting friends, ending on the event posters.",l:"0:23"},
+{id:"099C2CFC",g:"yrd",t:"Come take a look at us",d:"Event montage: live band, a packed crowd and the basketball segment.",l:"0:33"},
+{id:"1D338877",g:"yrd",t:"Overcoming Life Struggles recap",d:"Recap of speakers, games and fellowship, closing on the August 30 invitation poster.",l:"1:06"},
+{id:"CECF91E8",g:"yrd",t:"Unshakable recap",d:"Collage-style recap with a scripture quote overlay and the Unshakable poster.",l:"0:42"},
+{id:"FAEE7F1A",g:"yrd",t:"Increasing recap",d:"November event recap: praise, fellowship and group photos. Ends with \"See you next YRD!\"",l:"0:53"},
+{id:"F016CE6D",g:"yrd",t:"Sunday Worship recap",d:"Highlight moments from Sunday worship: drums, worship leader, keys and the congregation.",l:"0:35"},
+{id:"A6B0219D",g:"yrd",t:"Behind the scenes",d:"Unedited landscape footage of the youth team posing and filming between takes.",l:"1:12"}
+];
+const TAG={randall:"Randall Tree Services · Meta Ads",edit:"Video editing",yrd:"Youth Rock Delight · Reels"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(v,i)=>`<button class="card" data-i="${i}" aria-label="Play ${esc(v.t)}"><div class="frame"><img src="t/${esc(v.id)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="v/${esc(v.id)}.mp4"></video><span class="dur">${esc(v.l)}</span><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></button>`;
+for(const g of ["randall","edit","yrd"]){document.getElementById("g-"+g).innerHTML=V.map((v,i)=>v.g===g?card(v,i):"").join("")}
+const hoverOK=matchMedia("(hover:hover) and (pointer:fine)").matches;
+for(const c of document.querySelectorAll(".card")){
+const vid=c.querySelector("video");
+c.addEventListener("click",()=>openM(+c.dataset.i));
+if(hoverOK){
+c.addEventListener("pointerenter",()=>{if(!vid.src)vid.src=vid.dataset.src;vid.play().then(()=>c.classList.add("live")).catch(()=>{})});
+c.addEventListener("pointerleave",()=>{vid.pause();c.classList.remove("live")});
+}
+}
+for(const p of document.querySelectorAll(".phone")){
+const go=()=>openM(V.findIndex(v=>v.id===p.dataset.id));
+p.addEventListener("click",go);
+p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+}
+const M=document.getElementById("modal"),mv=document.getElementById("m-video");
+let cur=0,last=null;
+function show(i){
+cur=(i+V.length)%V.length;const v=V[cur];
+mv.src="v/"+v.id+".mp4";mv.poster="t/"+v.id+".jpg";
+document.getElementById("m-tag").textContent=TAG[v.g];
+document.getElementById("m-title").textContent=v.t;
+document.getElementById("m-desc").textContent=v.d;
+document.getElementById("m-dur").textContent="Length "+v.l;
+mv.play().catch(()=>{});
+}
+function openM(i){last=document.activeElement;M.classList.add("open");document.body.style.overflow="hidden";for(const h of document.querySelectorAll(".phone video"))h.pause();show(i);document.getElementById("m-x").focus()}
+function closeM(){mv.pause();mv.removeAttribute("src");mv.load();M.classList.remove("open");document.body.style.overflow="";for(const h of document.querySelectorAll(".phone video"))h.play().catch(()=>{});if(last)last.focus()}
+document.getElementById("m-x").addEventListener("click",closeM);
+document.getElementById("m-prev").addEventListener("click",()=>show(cur-1));
+document.getElementById("m-next").addEventListener("click",()=>show(cur+1));
+M.addEventListener("click",e=>{if(e.target===M)closeM()});
+document.addEventListener("keydown",e=>{if(!M.classList.contains("open"))return;if(e.key==="Escape")closeM();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+for(const b of document.querySelectorAll(".copy"))b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)}).catch(()=>{b.textContent="Select to copy"})});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)for(const h of document.querySelectorAll(".phone video")){h.removeAttribute("autoplay");h.pause()}
+}
+</script>
+</body>
+</html>
